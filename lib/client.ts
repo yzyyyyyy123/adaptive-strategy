@@ -7,7 +7,7 @@ const storageKey='adaptive-strategy-session:'+backend+base;
 let inMemoryToken='';
 export const appPath=(search='')=>base+search;
 export const assetUrl=(path:string)=>base+path.replace(/^\//,'');
-export const apiUrl=(path:string)=>backend+'/api/'+path;
+export const apiUrl=(path:string)=>backend+'/api/'+path+(path.includes('?')?'&':'?')+'round=final';
 export const separateFrontend=()=>!!backend&&typeof window!=='undefined'&&backend!==window.location.origin;
 export function authHeaders():Record<string,string>{
  if(!separateFrontend())return{};
